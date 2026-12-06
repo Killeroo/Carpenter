@@ -355,6 +355,9 @@ namespace PageDesigner.Forms
             string[] titleWords = folderName.Split('-');
             foreach (string word in titleWords)
             {
+                if (word.Length == 0)
+                    continue;
+
                 if (int.TryParse(word, out int numeric))
                     title += string.Format(" (Vol. {0})", numeric);
                 else
@@ -1548,7 +1551,7 @@ namespace PageDesigner.Forms
         {
             if (Directory.Exists(_workingPath))
             {
-                Process.Start(_workingPath);
+                Process.Start("explorer.exe", _workingPath);
             }
         }
 
